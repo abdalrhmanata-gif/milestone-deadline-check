@@ -51,7 +51,7 @@ export async function run({ env = process.env, fetchImpl = fetch, now = Date.now
   const { overdue, dueSoon } = attention(milestones, now, warnDays);
 
   for (const line of annotations({ overdue, dueSoon })) log(line);
-  log(`${milestones.length} milestones read; ${overdue.length} overdue, ${dueSoon.length} due within ${warnDays} days; on-time score ${score.onTimePct ?? "n/a"}% of ${score.decided}.`);
+  log(`${milestones.length} milestones read; ${overdue.length} overdue, ${dueSoon.length} due within ${warnDays} days; on-time score ${score.onTimePct === null ? "n/a (nothing to score yet)" : `${score.onTimePct}% of ${score.decided}`}.`);
 
   if (writeSummary && env.GITHUB_STEP_SUMMARY) {
     appendFileSync(env.GITHUB_STEP_SUMMARY, renderSummary({ repo, score, overdue, dueSoon, warnDays }));
