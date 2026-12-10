@@ -32,7 +32,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: abdalrhmanata-gif/milestone-deadline-check@v1.0.0
+      - uses: abdalrhmanata-gif/milestone-deadline-check@v1.0.1
 ```
 
 That's it. Open the run to see the report.
@@ -81,7 +81,7 @@ Post to Slack, open an issue or anything else when something is overdue:
 
 ```yaml
       - id: deadlines
-        uses: abdalrhmanata-gif/milestone-deadline-check@v1.0.0
+        uses: abdalrhmanata-gif/milestone-deadline-check@v1.0.1
       - if: steps.deadlines.outputs.overdue != '0'
         run: echo "${{ steps.deadlines.outputs.overdue }} milestone(s) overdue"
 ```

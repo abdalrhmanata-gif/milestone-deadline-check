@@ -1,5 +1,5 @@
 name: Milestone Deadline Check
-description: "Flags overdue and due-soon milestones and scores how often your repo meets its deadlines. No dependencies, no data leaves GitHub."
+description: "Flags overdue and due-soon milestones and scores how often your repo hits its deadlines. No dependencies."
 author: ZAVQERA
 branding:
   icon: clock
