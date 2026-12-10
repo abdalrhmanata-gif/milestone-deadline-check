@@ -1,0 +1,32 @@
+name: Test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test test/*.test.mjs
+  self-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - id: deadlines
+        uses: ./
+      - run: echo "scored=${{ steps.deadlines.outputs.scored }} overdue=${{ steps.deadlines.outputs.overdue }} due-soon=${{ steps.deadlines.outputs.due-soon }}"
+  public-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./
+        with:
+          repository: fleetdm/fleet
+          summary: "true"

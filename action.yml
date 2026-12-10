@@ -1,0 +1,41 @@
+name: Milestone Deadline Check
+description: Flags overdue and due-soon milestones and scores how often your repo meets its deadlines. No dependencies, no data leaves GitHub.
+author: ZAVQERA
+branding:
+  icon: clock
+  color: green
+inputs:
+  token:
+    description: Token used to read milestones. The default workflow token is enough with `permissions: issues: read`.
+    required: false
+    default: ${{ github.token }}
+  repository:
+    description: Repository to check (owner/name). Defaults to the current one.
+    required: false
+    default: ${{ github.repository }}
+  warn-days:
+    description: Flag open milestones due within this many days.
+    required: false
+    default: "3"
+  fail-on-overdue:
+    description: Fail the step when an open milestone is past its due day.
+    required: false
+    default: "false"
+  summary:
+    description: Write a report to the job summary.
+    required: false
+    default: "true"
+outputs:
+  on-time-pct:
+    description: Share of scored milestones closed by their due date (empty when none can be scored yet).
+  scored:
+    description: Number of milestones scored.
+  overdue:
+    description: Number of open milestones past their due day.
+  due-soon:
+    description: Number of open milestones due within warn-days.
+  badge-markdown:
+    description: Markdown for a README badge with the score.
+runs:
+  using: node24
+  main: src/main.mjs
